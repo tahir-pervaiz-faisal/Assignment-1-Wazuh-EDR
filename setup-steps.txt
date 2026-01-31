@@ -1,0 +1,78 @@
+Assignment 1 – Endpoint Detection & Response (EDR) using Wazuh
+
+This file documents the step-by-step setup process followed to deploy Wazuh EDR.
+
+--------------------------------------------------
+1. Environment Setup
+--------------------------------------------------
+- Installed Oracle VirtualBox on host machine
+- Created Ubuntu 24.04 virtual machine
+- Ensured VM had internet connectivity
+- Checked IP address using:
+  ip a
+
+--------------------------------------------------
+2. Install Required Packages
+--------------------------------------------------
+Updated system and installed curl:
+  sudo apt update
+  sudo apt install curl -y
+
+--------------------------------------------------
+3. Download Wazuh Installation Script
+--------------------------------------------------
+Downloaded Wazuh installer:
+  curl -sO https://packages.wazuh.com/4.7/wazuh-install.sh
+
+--------------------------------------------------
+4. Install Wazuh (All-in-One)
+--------------------------------------------------
+Ran installation assistant:
+  sudo bash wazuh-install.sh -a
+
+This installed:
+- Wazuh Manager
+- Wazuh Indexer
+- Filebeat
+- Wazuh Dashboard
+
+--------------------------------------------------
+5. Access Wazuh Dashboard
+--------------------------------------------------
+After installation, accessed dashboard via browser:
+  https://<Ubuntu-IP>:443
+
+Default credentials provided after installation were used to log in.
+
+--------------------------------------------------
+6. Configure Windows Agent
+--------------------------------------------------
+- Downloaded Wazuh agent for Windows
+- Installed agent using PowerShell
+- Registered agent with Wazuh Manager IP
+- Started Wazuh agent service
+
+--------------------------------------------------
+7. Verify Agent Status
+--------------------------------------------------
+- Logged into Wazuh Dashboard
+- Navigated to Agents section
+- Confirmed Windows agent status as Active
+
+--------------------------------------------------
+8. Generate Security Events
+--------------------------------------------------
+- Created and deleted test files on Windows system
+- Observed alerts in:
+  Modules → Security Events
+
+--------------------------------------------------
+9. Result
+--------------------------------------------------
+- Wazuh EDR successfully deployed
+- Windows endpoint monitored
+- Security events and file integrity alerts visible
+
+--------------------------------------------------
+Status: Assignment 1 Completed Successfully
+--------------------------------------------------
